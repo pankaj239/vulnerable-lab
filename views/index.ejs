@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>VulnPress</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  >
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="nav-logo">
+      VulnPress
+    </div>
+
+    <div class="nav-links">
+
+      <a href="/">Home</a>
+
+      <a href="/lab/sqli">
+        Labs
+      </a>
+
+      <% if(user) { %>
+
+        <a href="/dashboard">
+          Dashboard
+        </a>
+
+        <a href="/logout" class="nav-btn">
+          Logout
+        </a>
+
+      <% } else { %>
+
+        <a href="/login" class="nav-btn">
+          Login
+        </a>
+
+      <% } %>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO CONTENT -->
+
+  <div class="hero-content">
+
+    <div class="hero-left">
+
+      <div class="hero-badge">
+        Intentionally Vulnerable Training Platform
+      </div>
+
+      <h1>
+        Learn Web Security
+        Through Real
+        Vulnerabilities
+      </h1>
+
+      <p>
+        Practice SQL Injection, XSS, IDOR,
+        Broken Authentication, CSRF and more
+        inside a modern Node.js application.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="/register" class="primary-btn">
+          Get Started
+        </a>
+
+        <a href="/lab/sqli" class="secondary-btn">
+          Explore Labs
+        </a>
+
+      </div>
+
+      <!-- STATS -->
+
+      <div class="hero-stats">
+
+        <div class="hero-stat">
+          <h3>4+</h3>
+          <p>Vulnerability Labs</p>
+        </div>
+
+        <div class="hero-stat">
+          <h3>100%</h3>
+          <p>Practical Learning</p>
+        </div>
+
+        <div class="hero-stat">
+          <h3>Node.js</h3>
+          <p>Modern Stack</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="hero-right">
+
+      <div class="terminal-card">
+
+        <div class="terminal-top">
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+        <div class="terminal-body">
+
+<pre>
+$ npm run dev
+
+Server running on:
+http://localhost:3000
+
+[ACTIVE LABS]
+
+✓ SQL Injection
+✓ Stored XSS
+✓ IDOR
+✓ Broken Auth
+
+Payload:
+' OR 1=1 --
+
+Status:
+INTENTIONALLY VULNERABLE
+</pre>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features-section">
+
+  <div class="section-title">
+    <h2>Security Labs</h2>
+
+    <p>
+      Learn offensive and defensive security
+      techniques using realistic attack scenarios.
+    </p>
+  </div>
+
+  <div class="features-grid">
+
+    <!-- CARD -->
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        <i class="fa-solid fa-database"></i>
+      </div>
+
+      <h3>SQL Injection</h3>
+
+      <p>
+        Understand unsafe database queries
+        and parameterized query protection.
+      </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        <i class="fa-solid fa-code"></i>
+      </div>
+
+      <h3>Stored XSS</h3>
+
+      <p>
+        Learn how malicious scripts execute
+        inside vulnerable applications.
+      </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        <i class="fa-solid fa-user-secret"></i>
+      </div>
+
+      <h3>IDOR</h3>
+
+      <p>
+        Explore authorization failures
+        and access control weaknesses.
+      </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="feature-card">
+
+      <div class="feature-icon">
+        <i class="fa-solid fa-lock-open"></i>
+      </div>
+
+      <h3>Broken Auth</h3>
+
+      <p>
+        Test weak session handling
+        and insecure authentication logic.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section">
+
+  <div class="cta-box">
+
+    <h2>Start Building & Hacking</h2>
+
+    <p>
+      Learn Node.js and cybersecurity
+      by building intentionally vulnerable apps.
+    </p>
+
+    <a href="/register" class="primary-btn">
+      Launch Platform
+    </a>
+
+  </div>
+
+</section>
+
+</body>
+</html>

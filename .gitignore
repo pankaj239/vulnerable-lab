@@ -27,3 +27,8 @@ tmp/
 
 # Cache
 .cache/
+
+# SQLite databases
+*.sqlite
+*.sqlite3
+*.db
