@@ -33,6 +33,136 @@ app.get("/", (req, res) => {
   });
 });
 
+// REGISTER PAGE
+
+app.get("/register", (req, res) => {
+  res.render("register");
+});
+
+
+// LOGIN PAGE
+
+app.get("/login", (req, res) => {
+  res.render("login");
+});
+
+// REGISTER USER
+
+app.post("/register", async (req, res) => {
+
+  const {
+    username,
+    email,
+    password,
+  } = req.body;
+
+  // CHECK EXISTING USER
+
+  db.get(
+    "SELECT * FROM users WHERE username = ? OR email = ?",
+    [username, email],
+    async (err, existingUser) => {
+
+      if (existingUser) {
+        return res.redirect("/register?error=exists");
+      }
+
+      // HASH PASSWORD
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      // INSERT USER
+
+      db.run(
+        `
+        INSERT INTO users (
+          username,
+          email,
+          password
+        )
+        VALUES (?, ?, ?)
+        `,
+        [username, email, hashedPassword],
+        (err) => {
+          console.log("Insert user:", err);
+
+          if (err) {
+            return res.redirect("/register?error=failed");
+          }
+
+          res.redirect("/login?success=registered");
+        }
+      );
+
+    }
+  );
+
+});
+
+
+
+// LOGIN USER
+
+app.post("/login", (req, res) => {
+
+  const {
+    username,
+    password,
+  } = req.body;
+
+  query = "SELECT * FROM users WHERE username = '"+username+"' AND password = '"+password+"'";
+  
+  db.get(
+    query,
+    async (err, user) => {
+      console.log("Query:", err, user);
+      if (!user) {
+        return res.redirect("/login?error=invalid");
+      }
+
+      // const validPassword = await bcrypt.compare(
+      //   password,
+      //   user.password
+      // );
+
+      // if (!validPassword) {
+      //   return res.redirect("/login?error=invalid");
+      // }
+
+      req.session.user = {
+        id: user.id,
+        username: user.username,
+        role: user.role,
+      };
+
+      res.redirect("/dashboard");
+    }
+  );
+
+});
+
+// LOGOUT
+
+app.get("/logout", (req, res) => {
+
+  req.session.destroy(() => {
+    res.redirect("/login");
+  });
+
+});
+
+// MIDDLEWARE
+
+function isAuthenticated(req, res, next) {
+
+  if (!req.session.user) {
+    return res.redirect("/login");
+  }
+
+  next();
+}
+
+
 // SERVER
 
 app.listen(3000, () => {

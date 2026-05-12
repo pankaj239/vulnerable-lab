@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="left-panel">
+    <div class="brand">
+      <h1>VulnPress</h1>
+      <p>Learn authentication and web vulnerabilities.</p>
+    </div>
+  </div>
+
+  <div class="right-panel">
+
+    <div class="form-box">
+
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Login to continue</p>
+
+      <form method="POST" action="/login">
+
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" name="username" required>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" required>
+        </div>
+
+        <button class="btn">
+          Login
+        </button>
+
+      </form>
+
+      <p class="switch-link">
+        Don't have account?
+        <a href="/register">Register</a>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  const notyf = new Notyf({
+    duration: 3000,
+    position: {
+      x: 'right',
+      y: 'top'
+    }
+  });
+
+  const params = new URLSearchParams(window.location.search);
+
+  if(params.get('success') === 'registered') {
+    notyf.success('Registration successful');
+  }
+
+  if(params.get('error') === 'invalid') {
+    notyf.error('Invalid credentials');
+  }
+
+</script>
+
+</body>
+</html>
