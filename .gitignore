@@ -1,0 +1,29 @@
+# Node
+node_modules/
+
+# Logs
+logs
+*.log
+
+# Env files
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# Build files
+dist/
+build/
+
+# Composer
+vendor/
+
+# XAMPP temp
+tmp/
+
+# Cache
+.cache/
