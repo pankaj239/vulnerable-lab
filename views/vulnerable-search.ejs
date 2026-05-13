@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SQLi Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="search-box">
+
+  <h1>SQL Injection Lab</h1>
+
+  <form>
+
+    <div class="input-group">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search username"
+      >
+    </div>
+
+    <button class="btn">
+      Search
+    </button>
+
+  </form>
+
+  <div class="card">
+
+    <pre>
+<%= JSON.stringify(rows, null, 2) %>
+    </pre>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -160,6 +160,32 @@ app.get("/dashboard", isAuthenticated, (req, res) => {
 
 });
 
+// ================================
+// INTENTIONALLY VULNERABLE ROUTE
+// ================================
+
+app.get("/lab/sqli", (req, res) => {
+
+  const q = req.query.q || "";
+
+  // INTENTIONALLY VULNERABLE
+
+  const query = `
+    SELECT * FROM users
+    WHERE username = '${q}'
+  `;
+
+  db.all(query, [], (err, rows) => {
+
+    res.render("vulnerable-search", {
+      rows,
+      q,
+    });
+
+  });
+
+});
+
 
 // LOGOUT
 
