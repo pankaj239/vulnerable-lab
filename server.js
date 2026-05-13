@@ -141,6 +141,26 @@ app.post("/login", (req, res) => {
 
 });
 
+// DASHBOARD
+
+app.get("/dashboard", isAuthenticated, (req, res) => {
+
+  db.all(
+    "SELECT * FROM posts ORDER BY id DESC",
+    [],
+    (err, posts) => {
+
+      res.render("dashboard", {
+        user: req.session.user,
+        posts,
+      });
+
+    }
+  );
+
+});
+
+
 // LOGOUT
 
 app.get("/logout", (req, res) => {

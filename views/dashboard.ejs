@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Dashboard - VulnPress</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  >
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>VulnPress</h2>
+    </div>
+
+    <ul class="menu">
+
+      <li class="active">
+        <a href="/dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a href="/lab/sqli">
+          <i class="fa-solid fa-database"></i>
+          SQLi Lab
+        </a>
+      </li>
+
+      <li>
+        <a href="#">
+          <i class="fa-solid fa-bug"></i>
+          XSS Lab
+        </a>
+      </li>
+
+      <li>
+        <a href="/lab/idor/user/1">
+          <i class="fa-solid fa-user-secret"></i>
+          IDOR Lab
+        </a>
+      </li>
+      <li>
+        <a href="/lab/broken-auth/admin">
+          <i class="fa-solid fa-lock-open"></i>
+          Broken Auth
+        </a>
+      </li>
+
+      <li>
+        <a href="/logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Logout
+        </a>
+      </li>
+
+    </ul>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+      <div>
+        <h1>Cyber Dashboard</h1>
+        <p>
+          Welcome back,
+          <span><%= user.username %></span>
+        </p>
+      </div>
+
+      <div class="status-badge">
+        Intentionally Vulnerable
+      </div>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <i class="fa-solid fa-users"></i>
+
+        <div>
+          <h3>Users</h3>
+          <p>24</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <i class="fa-solid fa-file-lines"></i>
+
+        <div>
+          <h3>Posts</h3>
+          <p><%= posts.length %></p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+          <h3>Vulnerabilities</h3>
+          <p>4 Active</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CREATE POST -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header">
+        <h2>Create New Post</h2>
+      </div>
+
+      <form method="POST" action="/posts">
+
+        <div class="input-group">
+          <input
+            type="text"
+            name="title"
+            placeholder="Enter post title"
+            required
+          >
+        </div>
+
+        <div class="input-group">
+          <textarea
+            name="content"
+            placeholder="Write your content..."
+            required
+          ></textarea>
+        </div>
+
+        <button class="publish-btn">
+          Publish Post
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- POSTS -->
+
+    <div class="dashboard-card">
+
+      <div class="card-header">
+        <h2>Recent Posts</h2>
+      </div>
+
+      <% if(posts.length === 0) { %>
+
+        <div class="empty-state">
+          <i class="fa-solid fa-folder-open"></i>
+          <p>No posts yet.</p>
+        </div>
+
+      <% } %>
+
+      <% posts.forEach(post => { %>
+
+        <div class="post-card">
+
+          <div class="post-top">
+
+            <div class="post-avatar">
+              <%= post.title.charAt(0) %>
+            </div>
+
+            <div>
+              <h3><%= post.title %></h3>
+              <small>Created Recently</small>
+            </div>
+
+          </div>
+
+          <div class="post-content">
+
+            <!-- INTENTIONALLY VULNERABLE -->
+            <div><%- post.content %></div>
+
+          </div>
+
+        </div>
+
+      <% }) %>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
