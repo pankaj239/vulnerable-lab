@@ -221,6 +221,37 @@ app.get("/lab/broken-auth/admin", (req, res) => {
 });
 
 
+// CREATE POST
+
+app.post("/posts", isAuthenticated, (req, res) => {
+
+  const {
+    title,
+    content,
+  } = req.body;
+
+  db.run(
+    `
+    INSERT INTO posts (
+      user_id,
+      title,
+      content
+    )
+    VALUES (?, ?, ?)
+    `,
+    [
+      req.session.user.id,
+      title,
+      content,
+    ],
+    (err) => {
+      res.redirect("/dashboard");
+    }
+  );
+
+});
+
+
 // LOGOUT
 
 app.get("/logout", (req, res) => {
