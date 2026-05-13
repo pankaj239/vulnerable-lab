@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <title>IDOR Lab</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+  <div class="dashboard-card">
+
+    <div class="card-header">
+      <h2>User Profile</h2>
+    </div>
+
+    <div class="post-card">
+
+      <h3>
+        <%= profile.username %>
+      </h3>
+
+      <br>
+
+      <p>
+        <strong>Email:</strong>
+        <%= profile.email %>
+      </p>
+
+      <br>
+
+      <p>
+        <strong>Role:</strong>
+        <%= profile.role %>
+      </p>
+
+      <br>
+
+      <p>
+        <strong>User ID:</strong>
+        <%= profile.id %>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

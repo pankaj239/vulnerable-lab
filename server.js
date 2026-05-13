@@ -186,6 +186,30 @@ app.get("/lab/sqli", (req, res) => {
 
 });
 
+app.get("/lab/idor/user/:id", (req, res) => {
+
+  const id = req.params.id;
+
+  // NO AUTHORIZATION CHECK
+  // INTENTIONALLY VULNERABLE
+
+  db.get(
+    "SELECT * FROM users WHERE id = ?",
+    [id],
+    (err, user) => {
+
+      if (!user) {
+        return res.send("User not found");
+      }
+
+      res.render("idor-user", {
+        profile: user,
+      });
+
+    }
+  );
+
+});
 
 // LOGOUT
 
