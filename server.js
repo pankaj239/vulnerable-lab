@@ -211,6 +211,16 @@ app.get("/lab/idor/user/:id", (req, res) => {
 
 });
 
+app.get("/lab/broken-auth/admin", (req, res) => {
+
+  // NO AUTH CHECK
+  // INTENTIONALLY VULNERABLE
+
+  res.render("broken-auth");
+
+});
+
+
 // LOGOUT
 
 app.get("/logout", (req, res) => {
