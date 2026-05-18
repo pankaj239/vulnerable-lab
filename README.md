@@ -186,7 +186,7 @@ Weak authentication and authorization implementations:
 ## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/vulnerable-lab.git
+git clone https://github.com/pankaj239/vulnerable-lab.git
 ```
 
 ---
